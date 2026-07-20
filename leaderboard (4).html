@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .lb-row { display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:14px; margin-bottom:8px; background:white; border:2px solid var(--pink-soft); }
+  .lb-row.me { border-color: var(--pink); background: var(--pink-softer); }
+  .lb-rank { width:34px; text-align:center; font-family: var(--font-display); font-weight:800; color: var(--pink-dark); }
+  .lb-rank.top1 { color: var(--gold); font-size:1.3rem; }
+  .lb-name { flex:1; font-weight:600; }
+  .lb-points { font-family: var(--font-mono); font-weight:700; color: var(--pink-dark); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">🏆 Menu Tambahan</span>
+    <h1 style="font-size:2rem;">Leaderboard Kelas</h1>
+    <p>Bandingkan poinmu dengan teman-teman sekelas. Semakin banyak halaman dijelajahi dan soal dijawab benar, poin makin tinggi!</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <div id="lbList"></div>
+    <p class="small muted text-center" style="margin-top:14px;">
+      💡 Catatan: karena media ini berjalan tanpa server pusat, data "teman sekelas" di sini adalah contoh ilustrasi.
+      Poinmu sendiri (baris berwarna pink) tersimpan otomatis dari aktivitas belajarmu di perangkat ini.
+    </p>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="refleksi.html" class="prev-button">← Refleksi Diri</a>
+  <a href="progress.html" class="next-button">Lihat Progress Belajar →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const teman = [
+    { nama: "Kayla", poin: 210 },
+    { nama: "Raka", poin: 175 },
+    { nama: "Salsa", poin: 150 },
+    { nama: "Fikri", poin: 120 },
+    { nama: "Nadia", poin: 95 },
+  ];
+  const s = RF.getState();
+  const namaSaya = s.nama || "Kamu";
+  const semua = [...teman, { nama: namaSaya + " (Kamu)", poin: s.points, isMe: true }]
+    .sort((a,b) => b.poin - a.poin);
+
+  document.getElementById("lbList").innerHTML = semua.map((p, i) => `
+    <div class="lb-row ${p.isMe ? 'me' : ''}">
+      <div class="lb-rank ${i===0 ? 'top1' : ''}">${i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : (i+1)}</div>
+      <div class="lb-name">${p.nama}</div>
+      <div class="lb-points">${p.poin} pts</div>
+    </div>
+  `).join("");
+</script>
+</body>
+</html>

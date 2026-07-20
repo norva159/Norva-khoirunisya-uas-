@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">📝 Langkah 8 dari 9</span>
+    <h1 style="font-size:2rem;">Latihan Soal</h1>
+    <p>10 soal pilihan ganda, dinilai otomatis. Semangat, Sobat Fungsi! 💪</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <span class="small mono" id="soalKe">Soal 1 / 10</span>
+      <span class="small mono" id="skorSementara">Benar: 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="quizBar" style="width:10%;"></div></div>
+
+    <div id="quizArea" style="margin-top:18px;"></div>
+    <div id="hasilAkhir"></div>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="video.html" class="prev-button">← Video</a>
+  <a href="refleksi.html" class="next-button">Lanjut ke Refleksi Diri →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+const soalList = [
+  { q: "Relasi dari himpunan A ke himpunan B adalah...", opsi: ["Aturan yang menghubungkan anggota A dengan anggota B", "Himpunan bagian dari A saja", "Bilangan hasil penjumlahan A dan B", "Urutan anggota A dari kecil ke besar"], jawab: 0 },
+  { q: "A = {1,2,3}, B = {2,4,6}. Relasi 'setengah dari' A ke B dinyatakan sebagai pasangan berurutan...", opsi: ["{(1,2),(2,4),(3,6)}", "{(2,1),(4,2),(6,3)}", "{(1,1),(2,2),(3,3)}", "{(1,6),(2,4),(3,2)}"], jawab: 0 },
+  { q: "Suatu relasi disebut fungsi jika...", opsi: ["Setiap anggota domain punya lebih dari satu pasangan", "Setiap anggota domain punya tepat satu pasangan di kodomain", "Setiap anggota kodomain punya pasangan di domain", "Domain dan kodomain jumlah anggotanya sama"], jawab: 1 },
+  { q: "Sebuah diagram panah BUKAN fungsi jika...", opsi: ["Semua anggota domain terpakai", "Ada anggota domain dengan dua panah keluar", "Ada anggota kodomain tanpa panah masuk", "Panah hanya menuju satu anggota kodomain"], jawab: 1 },
+  { q: "Diketahui f(x) = 3x − 2. Nilai f(5) adalah...", opsi: ["10", "13", "15", "17"], jawab: 1 },
+  { q: "Domain suatu fungsi disebut juga...", opsi: ["Daerah hasil", "Daerah kawan", "Daerah asal", "Daerah batas"], jawab: 2 },
+  { q: "Range suatu fungsi adalah...", opsi: ["Seluruh anggota kodomain", "Anggota kodomain yang benar-benar menjadi hasil pemetaan", "Anggota domain yang tidak dipetakan", "Selisih antara domain dan kodomain"], jawab: 1 },
+  { q: "Pernyataan yang benar tentang kodomain dan range adalah...", opsi: ["Range selalu lebih besar dari kodomain", "Range adalah bagian dari kodomain yang terpakai", "Kodomain adalah bagian dari range", "Kodomain dan range selalu sama persis"], jawab: 1 },
+  { q: "Diketahui f(x) = x². Nilai f(−3) adalah...", opsi: ["−9", "−6", "6", "9"], jawab: 3 },
+  { q: "Tarif parkir dihitung dengan f(x) = 2.000 + 1.000x, x = jam parkir. Berapa tarif untuk 2 jam?", opsi: ["Rp3.000", "Rp4.000", "Rp5.000", "Rp6.000"], jawab: 1 },
+];
+
+let current = 0;
+let benar = 0;
+const jawabanUser = new Array(soalList.length).fill(null);
+
+function renderSoal() {
+  const s = soalList[current];
+  document.getElementById("soalKe").textContent = `Soal ${current + 1} / ${soalList.length}`;
+  document.getElementById("quizBar").style.width = (((current) / soalList.length) * 100) + "%";
+  document.getElementById("skorSementara").textContent = "Benar: " + benar;
+
+  const opsiHtml = s.opsi.map((op, i) => `<button class="option-btn" onclick="pilih(${i})">${String.fromCharCode(65+i)}. ${op}</button>`).join("");
+  document.getElementById("quizArea").innerHTML = `<h3 style="font-size:1.05rem;">${s.q}</h3>${opsiHtml}`;
+}
+
+function pilih(i) {
+  const s = soalList[current];
+  jawabanUser[current] = i;
+  const buttons = document.querySelectorAll("#quizArea .option-btn");
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === s.jawab) b.classList.add("correct");
+    else if (idx === i) b.classList.add("wrong");
+  });
+  if (i === s.jawab) benar++;
+
+  setTimeout(() => {
+    if (current < soalList.length - 1) { current++; renderSoal(); }
+    else selesai();
+  }, 900);
+}
+
+function selesai() {
+  document.getElementById("quizBar").style.width = "100%";
+  document.getElementById("skorSementara").textContent = "Benar: " + benar;
+  document.getElementById("quizArea").innerHTML = "";
+  const persen = Math.round((benar / soalList.length) * 100);
+  let pesan = persen >= 80 ? "Keren banget! Kamu sudah paham Relasi dan Fungsi! 🏆"
+            : persen >= 50 ? "Lumayan! Coba baca ulang Materi ya. 💪"
+            : "Yuk pelajari lagi halaman Materi supaya makin paham. 📚";
+
+  document.getElementById("hasilAkhir").innerHTML = `
+    <div class="card card-mint text-center" style="margin-top:16px;">
+      <h2 style="font-size:1.5rem;">Skor Kamu: ${benar}/${soalList.length} (${persen}%)</h2>
+      <p>${pesan}</p>
+      <a href="refleksi.html" class="btn-start">Lanjut ke Refleksi Diri →</a>
+    </div>
+  `;
+  RF.saveQuizResult(benar, soalList.length);
+  RF.toast("Latihan selesai! +" + (benar*8) + " poin");
+}
+
+renderSoal();
+</script>
+</body>
+</html>

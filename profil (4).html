@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .name-input { display:flex; gap:8px; margin-top:10px; }
+  .name-input input { flex:1; padding:10px 14px; border-radius:12px; border:2px solid var(--pink-soft); font-family: var(--font-body); }
+  .creator-card { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .creator-avatar { width:70px; height:70px; border-radius:50%; background: linear-gradient(135deg, var(--pink), var(--gold)); display:flex; align-items:center; justify-content:center; font-size:1.8rem; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">👤 Menu Tambahan</span>
+    <h1 style="font-size:2rem;">Profil Saya</h1>
+    <p>Lihat pencapaianmu, atau isi namamu supaya tampilan RelFun makin personal.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <label class="small" style="font-weight:700; color:var(--pink-dark);">Nama Kamu</label>
+    <div class="name-input">
+      <input type="text" id="inputNama" placeholder="Tulis namamu di sini...">
+      <button class="btn-start" onclick="simpanNama()">Simpan</button>
+    </div>
+  </div>
+
+  <div class="profile-card" style="margin-bottom:20px;">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div class="profile-avatar">🎓</div>
+      <div class="profile-info">
+        <h2 id="namaTampil">Sobat Fungsi</h2>
+        <p class="muted small mt-0" id="badgeTampil"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card card-pink text-center">
+      <h3 class="mt-0 mono" style="font-size:1.8rem;" id="statPoin">0</h3>
+      <p class="small mt-0 muted">Total Poin</p>
+    </div>
+    <div class="card card-mint text-center">
+      <h3 class="mt-0 mono" style="font-size:1.8rem;" id="statProgress">0%</h3>
+      <p class="small mt-0 muted">Progres Belajar</p>
+    </div>
+    <div class="card text-center" style="border-color:#ffe0a3; background:#fff8e6;">
+      <h3 class="mt-0 mono" style="font-size:1.8rem;" id="statQuiz">-</h3>
+      <p class="small mt-0 muted">Skor Latihan Terakhir</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="mt-0">🏅 Koleksi Badge</h3>
+    <div class="profile-badges" id="badgeCollection"></div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow-tag">TENTANG WEBSITE INI</span>
+    <div class="creator-card">
+      <div class="creator-avatar">👩‍🏫</div>
+      <div>
+        <h3 class="mt-0" style="margin-bottom:2px;">Norva Khoirunisya</h3>
+        <p class="small muted mt-0" style="margin-bottom:2px;">NPM 2384202015</p>
+        <p class="small muted mt-0">Mahasiswa Pendidikan Matematika Semester 6<br>Universitas Muhammadiyah Kotabumi (UMKO)</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px;">
+      RelFun Interactive dirancang sebagai media pembelajaran interaktif untuk mendukung materi
+      Relasi dan Fungsi Kelas 8 SMP berdasarkan Kurikulum Merdeka, memadukan visualisasi, simulasi,
+      dan gamifikasi agar belajar matematika terasa menyenangkan.
+    </p>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="progress.html" class="prev-button">← Progress Belajar</a>
+  <a href="index.html" class="next-button">Kembali ke Beranda →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const BADGES = [
+    { min: 0,   name: "Pemula",        emoji: "🌱" },
+    { min: 100, name: "Penjelajah",    emoji: "🧭" },
+    { min: 250, name: "Ahli Relasi",   emoji: "🔗" },
+    { min: 400, name: "Master Fungsi", emoji: "👑" },
+  ];
+
+  function renderProfil() {
+    const s = RF.getState();
+    document.getElementById("inputNama").value = s.nama || "";
+    document.getElementById("namaTampil").textContent = s.nama || "Sobat Fungsi";
+    const b = RF.currentBadge(s.points);
+    document.getElementById("badgeTampil").textContent = `Level ${RF.level(s.points)} · ${b.emoji} ${b.name}`;
+    document.getElementById("statPoin").textContent = s.points;
+    document.getElementById("statProgress").textContent = RF.progressPercent() + "%";
+    document.getElementById("statQuiz").textContent = s.quizScore ? `${s.quizScore.benar}/${s.quizScore.total}` : "-";
+
+    document.getElementById("badgeCollection").innerHTML = BADGES.map(badge => {
+      const unlocked = s.points >= badge.min;
+      return `<span class="badge-pill ${unlocked ? 'gold' : ''}" style="${unlocked ? '' : 'opacity:0.4;'}">${badge.emoji} ${badge.name}</span>`;
+    }).join("");
+  }
+
+  function simpanNama() {
+    const val = document.getElementById("inputNama").value.trim();
+    if (!val) { RF.toast("Isi namamu dulu ya!"); return; }
+    RF.setName(val);
+    RF.toast("Nama tersimpan! Halo, " + val + " 👋");
+    renderProfil();
+  }
+
+  renderProfil();
+</script>
+</body>
+</html>

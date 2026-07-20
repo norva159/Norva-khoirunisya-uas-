@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagram Panah — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  #diagramSvg circle.node { cursor: pointer; transition: r 0.15s ease; }
+  #diagramSvg circle.node:hover { r: 22; }
+  #diagramSvg circle.node.selected { stroke: #ffc93c; stroke-width: 4; }
+  #diagramSvg .arrow-line { stroke: #ff3ea5; stroke-width: 2.5; }
+  #diagramSvg .arrow-line:hover { stroke: #d61e82; cursor: pointer; }
+  .set-toggle button { margin: 3px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">➡️ Langkah 4 dari 9</span>
+    <h1 style="font-size:2rem;">Simulasi Diagram Panah</h1>
+    <p>Klik satu titik di Himpunan A, lalu satu titik di Himpunan B untuk membuat panah. Klik panah lagi untuk menghapusnya.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <p class="small muted mt-0">Pilih aturan relasi untuk mencoba, atau buat panahmu sendiri secara bebas:</p>
+    <div class="set-toggle">
+      <button class="btn-secondary" onclick="loadPreset('kuadrat')">x → x²</button>
+      <button class="btn-secondary" onclick="loadPreset('dua_kali')">x → 2x</button>
+      <button class="btn-secondary" onclick="loadPreset('kosong')">Kosongkan (bebas)</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <svg id="diagramSvg" viewBox="0 0 640 320" style="min-width:520px; margin-top:10px;"></svg>
+    </div>
+
+    <div style="text-align:center; margin-top:6px;">
+      <button class="btn-start" onclick="cekFungsi()">✅ Cek: Relasi atau Fungsi?</button>
+    </div>
+
+    <div id="hasilCek" style="margin-top:16px;"></div>
+  </div>
+
+  <div class="card card-pink">
+    <h3 class="mt-0">💡 Ingat</h3>
+    <p class="small">Suatu relasi disebut <strong>fungsi</strong> jika setiap anggota A punya <strong>tepat satu</strong> panah keluar — tidak lebih, tidak kurang. Anggota B boleh menerima lebih dari satu panah, atau tidak menerima sama sekali.</p>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="materi.html" class="prev-button">← Materi</a>
+  <a href="animasi.html" class="next-button">Lanjut ke Domain Kodomain Range →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const setA = [1, 2, 3, 4];
+  const setB = [1, 2, 3, 4, 6, 8, 9, 16];
+  let connections = []; // {a, b}
+  let selectedA = null;
+
+  const svg = document.getElementById("diagramSvg");
+  const NS = "http://www.w3.org/2000/svg";
+
+  function coordA(i) { return { x: 90, y: 45 + i * 45 }; }
+  function coordB(i) { return { x: 520, y: 30 + i * 34 }; }
+
+  function drawDiagram() {
+    svg.innerHTML = "";
+
+    // labels
+    addText(90, 20, "Himpunan A", "#ff3ea5", 14, "700");
+    addText(520, 12, "Himpunan B", "#b15cde", 14, "700");
+
+    // connection lines (drawn first, under nodes)
+    connections.forEach((c, idx) => {
+      const p1 = coordA(setA.indexOf(c.a));
+      const p2 = coordB(setB.indexOf(c.b));
+      const line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", p1.x + 16); line.setAttribute("y1", p1.y);
+      line.setAttribute("x2", p2.x - 16); line.setAttribute("y2", p2.y);
+      line.setAttribute("class", "arrow-line");
+      line.setAttribute("marker-end", "url(#arrowhead)");
+      line.addEventListener("click", () => { connections.splice(idx, 1); drawDiagram(); });
+      svg.appendChild(line);
+    });
+
+    // arrowhead marker
+    const defs = document.createElementNS(NS, "defs");
+    defs.innerHTML = `<marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#ff3ea5"/></marker>`;
+    svg.appendChild(defs);
+
+    // nodes A
+    setA.forEach((val, i) => {
+      const p = coordA(i);
+      const g = document.createElementNS(NS, "g");
+      const circle = document.createElementNS(NS, "circle");
+      circle.setAttribute("cx", p.x); circle.setAttribute("cy", p.y); circle.setAttribute("r", 18);
+      circle.setAttribute("fill", "#ff3ea5");
+      circle.setAttribute("class", "node" + (selectedA === val ? " selected" : ""));
+      circle.addEventListener("click", () => { selectedA = val; drawDiagram(); });
+      const text = document.createElementNS(NS, "text");
+      text.setAttribute("x", p.x); text.setAttribute("y", p.y + 5);
+      text.setAttribute("text-anchor", "middle"); text.setAttribute("fill", "white");
+      text.setAttribute("font-family", "Space Mono"); text.setAttribute("font-size", "13");
+      text.textContent = val;
+      g.appendChild(circle); g.appendChild(text);
+      svg.appendChild(g);
+    });
+
+    // nodes B
+    setB.forEach((val, i) => {
+      const p = coordB(i);
+      const g = document.createElementNS(NS, "g");
+      const circle = document.createElementNS(NS, "circle");
+      circle.setAttribute("cx", p.x); circle.setAttribute("cy", p.y); circle.setAttribute("r", 15);
+      circle.setAttribute("fill", "#b15cde");
+      circle.setAttribute("class", "node");
+      circle.addEventListener("click", () => {
+        if (selectedA === null) { RF.toast("Pilih anggota A dulu ya!"); return; }
+        const exists = connections.find(c => c.a === selectedA && c.b === val);
+        if (!exists) connections.push({ a: selectedA, b: val });
+        selectedA = null;
+        drawDiagram();
+      });
+      const text = document.createElementNS(NS, "text");
+      text.setAttribute("x", p.x); text.setAttribute("y", p.y + 4);
+      text.setAttribute("text-anchor", "middle"); text.setAttribute("fill", "white");
+      text.setAttribute("font-family", "Space Mono"); text.setAttribute("font-size", "11");
+      text.textContent = val;
+      g.appendChild(circle); g.appendChild(text);
+      svg.appendChild(g);
+    });
+  }
+
+  function addText(x, y, str, color, size, weight) {
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", x); t.setAttribute("y", y);
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("fill", color);
+    t.setAttribute("font-family", "Baloo 2"); t.setAttribute("font-size", size);
+    t.setAttribute("font-weight", weight);
+    t.textContent = str;
+    svg.appendChild(t);
+  }
+
+  function loadPreset(type) {
+    if (type === "kuadrat") connections = setA.map(a => ({ a, b: a * a }));
+    else if (type === "dua_kali") connections = setA.map(a => ({ a, b: a * 2 }));
+    else connections = [];
+    selectedA = null;
+    document.getElementById("hasilCek").innerHTML = "";
+    drawDiagram();
+  }
+
+  function cekFungsi() {
+    const hasil = document.getElementById("hasilCek");
+    const outCount = {};
+    setA.forEach(a => outCount[a] = 0);
+    connections.forEach(c => outCount[c.a]++);
+
+    const semuaSatu = setA.every(a => outCount[a] === 1);
+    const domain = [...new Set(connections.map(c => c.a))].sort((a,b)=>a-b);
+    const range = [...new Set(connections.map(c => c.b))].sort((a,b)=>a-b);
+
+    if (connections.length === 0) {
+      hasil.innerHTML = `<div class="card card-pink"><p class="mt-0">Buat dulu panahnya, baru dicek ya! 😉</p></div>`;
+      return;
+    }
+
+    if (semuaSatu) {
+      hasil.innerHTML = `<div class="card card-mint">
+        <h3 class="mt-0">✅ Ini adalah FUNGSI!</h3>
+        <p class="small mt-0">Setiap anggota Himpunan A punya tepat satu pasangan di B.</p>
+        <p class="small mono">Domain = {${domain.join(", ")}} &nbsp;|&nbsp; Range = {${range.join(", ")}} &nbsp;|&nbsp; Kodomain = {${setB.join(", ")}}</p>
+      </div>`;
+      RF.addPoints(5, "Berhasil membuat diagram fungsi");
+    } else {
+      const bermasalah = setA.filter(a => outCount[a] !== 1);
+      hasil.innerHTML = `<div class="card" style="background:#ffe4e4; border-color:#ff6f91;">
+        <h3 class="mt-0">❌ Ini baru RELASI, belum Fungsi</h3>
+        <p class="small mt-0">Anggota A berikut belum memenuhi syarat fungsi (harus tepat 1 panah): <strong>${bermasalah.join(", ")}</strong></p>
+      </div>`;
+    }
+  }
+
+  loadPreset("dua_kali");
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Pembelajaran — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .video-wrap { position: relative; width: 100%; padding-top: 56.25%; border-radius: 18px; overflow: hidden; border: 2px solid var(--pink-soft); }
+  .video-wrap iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">🎥 Langkah 7 dari 9</span>
+    <h1 style="font-size:2rem;">Video Pembelajaran</h1>
+    <p>Tonton video berikut untuk merangkum kembali materi Relasi dan Fungsi Kurikulum Merdeka Kelas 8.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/5zD5ppiCjHE" title="Kurikulum Merdeka Matematika Kelas 8 Bab 4 Relasi dan Fungsi" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="small muted" style="margin-top:12px;">Video: "Kurikulum Merdeka Matematika Kelas 8 Bab 4 Relasi dan Fungsi" (YouTube). Jika video tidak muncul, pastikan koneksi internetmu aktif.</p>
+
+    <div class="card-pink" style="border-radius:14px; margin-top:16px;">
+      <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+        <input type="checkbox" id="doneCheck" style="width:20px; height:20px; accent-color: var(--pink);">
+        <span>Saya sudah menonton video ini sampai selesai</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="mt-0">📝 Pertanyaan Pemantik</h3>
+    <p class="small">Setelah menonton, coba jawab dalam hati atau diskusikan dengan temanmu:</p>
+    <ul class="small">
+      <li>Apa perbedaan utama antara relasi dan fungsi?</li>
+      <li>Sebutkan satu contoh fungsi dalam kehidupan sehari-hari.</li>
+      <li>Bagaimana cara menentukan range dari sebuah fungsi?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="grafik.html" class="prev-button">← Grafik Fungsi</a>
+  <a href="latihan.html" class="next-button">Lanjut ke Latihan Soal →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById("doneCheck").addEventListener("change", (e) => {
+    if (e.target.checked) { RF.addPoints(10, "Menonton Video Pembelajaran"); RF.toast("Mantap! +10 poin 🎉"); }
+  });
+</script>
+</body>
+</html>

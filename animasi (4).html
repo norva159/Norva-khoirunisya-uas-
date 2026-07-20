@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain Kodomain Range — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .dkr-node { transition: all 0.4s ease; opacity: 0.35; }
+  .dkr-node.active { opacity: 1; }
+  .dkr-node.highlight circle { stroke: #ffc93c; stroke-width: 4; }
+  .dkr-line { opacity: 0.2; transition: opacity 0.4s ease; stroke: #ff3ea5; stroke-width: 2.5; }
+  .dkr-line.active { opacity: 1; }
+  .dkr-box { transition: all 0.4s ease; opacity: 0.3; }
+  .dkr-box.active { opacity: 1; }
+  .step-dots { display:flex; gap:8px; justify-content:center; margin: 14px 0; }
+  .step-dots span { width:10px; height:10px; border-radius:50%; background: var(--pink-soft); }
+  .step-dots span.active { background: var(--pink); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">🎬 Langkah 5 dari 9</span>
+    <h1 style="font-size:2rem;">Domain, Kodomain &amp; Range</h1>
+    <p>Tekan "Lanjut" untuk melihat animasi tiap konsep muncul satu per satu, memakai fungsi f(x) = x + 1.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <div style="overflow-x:auto;">
+      <svg viewBox="0 0 640 300" style="min-width:520px;">
+        <text x="150" y="30" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="15" fill="#ff3ea5">DOMAIN (A)</text>
+        <text x="490" y="30" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="15" fill="#b15cde">KODOMAIN (B)</text>
+
+        <g id="boxRange"></g>
+
+        <!-- Domain nodes -->
+        <g id="domainNodes" class="dkr-box">
+          <g class="dkr-node" data-n="1"><circle cx="150" cy="70" r="20" fill="#ff3ea5"/><text x="150" y="75" text-anchor="middle" fill="white" font-family="Space Mono" font-size="13">1</text></g>
+          <g class="dkr-node" data-n="2"><circle cx="150" cy="130" r="20" fill="#ff3ea5"/><text x="150" y="135" text-anchor="middle" fill="white" font-family="Space Mono" font-size="13">2</text></g>
+          <g class="dkr-node" data-n="3"><circle cx="150" cy="190" r="20" fill="#ff3ea5"/><text x="150" y="195" text-anchor="middle" fill="white" font-family="Space Mono" font-size="13">3</text></g>
+          <g class="dkr-node" data-n="4"><circle cx="150" cy="250" r="20" fill="#ff3ea5"/><text x="150" y="255" text-anchor="middle" fill="white" font-family="Space Mono" font-size="13">4</text></g>
+        </g>
+
+        <!-- lines -->
+        <g id="lines" class="dkr-box">
+          <line class="dkr-line" data-n="1" x1="172" y1="70" x2="468" y2="70"/>
+          <line class="dkr-line" data-n="2" x1="172" y1="130" x2="468" y2="130"/>
+          <line class="dkr-line" data-n="3" x1="172" y1="190" x2="468" y2="190"/>
+          <line class="dkr-line" data-n="4" x1="172" y1="250" x2="468" y2="250"/>
+        </g>
+
+        <!-- Kodomain nodes: 2,3,4,5 (range) + 6,7 (not range) -->
+        <g id="kodomainNodes" class="dkr-box">
+          <g class="dkr-node" data-r="yes"><circle cx="490" cy="70" r="18" fill="#b15cde"/><text x="490" y="75" text-anchor="middle" fill="white" font-family="Space Mono" font-size="12">2</text></g>
+          <g class="dkr-node" data-r="yes"><circle cx="490" cy="130" r="18" fill="#b15cde"/><text x="490" y="135" text-anchor="middle" fill="white" font-family="Space Mono" font-size="12">3</text></g>
+          <g class="dkr-node" data-r="yes"><circle cx="490" cy="190" r="18" fill="#b15cde"/><text x="490" y="195" text-anchor="middle" fill="white" font-family="Space Mono" font-size="12">4</text></g>
+          <g class="dkr-node" data-r="yes"><circle cx="490" cy="250" r="18" fill="#b15cde"/><text x="490" y="255" text-anchor="middle" fill="white" font-family="Space Mono" font-size="12">5</text></g>
+          <g class="dkr-node" data-r="no"><circle cx="560" cy="100" r="16" fill="#c9a3e0"/><text x="560" y="105" text-anchor="middle" fill="white" font-family="Space Mono" font-size="11">6</text></g>
+          <g class="dkr-node" data-r="no"><circle cx="560" cy="220" r="16" fill="#c9a3e0"/><text x="560" y="225" text-anchor="middle" fill="white" font-family="Space Mono" font-size="11">7</text></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="step-dots" id="stepDots"></div>
+    <div id="stepExplain" class="card-pink" style="border-radius:14px; padding:16px; margin-top:6px;"></div>
+
+    <div style="text-align:center; margin-top:14px; display:flex; gap:10px; justify-content:center;">
+      <button class="btn-secondary" onclick="prevStep()">← Kembali</button>
+      <button class="btn-start" onclick="nextStep()">Lanjut →</button>
+    </div>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="diagram.html" class="prev-button">← Diagram Panah</a>
+  <a href="grafik.html" class="next-button">Lanjut ke Grafik Fungsi →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const steps = [
+    { title: "0. Fungsi f(x) = x + 1", text: "Perhatikan mesin fungsi ini memetakan setiap anggota Domain A ke Kodomain B dengan aturan tambah 1." },
+    { title: "1. Domain", text: "Domain (daerah asal) adalah seluruh anggota Himpunan A yang menjadi titik awal panah: {1, 2, 3, 4}." },
+    { title: "2. Kodomain", text: "Kodomain (daerah kawan) adalah seluruh anggota Himpunan B: {2, 3, 4, 5, 6, 7} — baik yang kena panah maupun tidak." },
+    { title: "3. Range", text: "Range (daerah hasil) hanya anggota B yang benar-benar kena panah: {2, 3, 4, 5}. Perhatikan 6 dan 7 termasuk kodomain tapi bukan range!" },
+  ];
+  let step = 0;
+
+  function render() {
+    document.querySelectorAll("#domainNodes .dkr-node").forEach(n => n.classList.toggle("active", step >= 1));
+    document.querySelectorAll("#lines .dkr-line").forEach(n => n.classList.toggle("active", step >= 1));
+    document.querySelectorAll("#kodomainNodes .dkr-node").forEach(n => n.classList.toggle("active", step >= 2));
+    document.querySelectorAll('#kodomainNodes .dkr-node[data-r="yes"]').forEach(n => n.classList.toggle("highlight", step >= 3));
+
+    document.getElementById("stepExplain").innerHTML = `<h3 class="mt-0" style="font-size:1rem;">${steps[step].title}</h3><p class="small mt-0">${steps[step].text}</p>`;
+    document.getElementById("stepDots").innerHTML = steps.map((_, i) => `<span class="${i === step ? 'active' : ''}"></span>`).join("");
+
+    if (step === steps.length - 1) RF.addPoints(5, "Menyelesaikan animasi Domain Kodomain Range");
+  }
+
+  function nextStep() { step = Math.min(step + 1, steps.length - 1); render(); }
+  function prevStep() { step = Math.max(step - 1, 0); render(); }
+
+  render();
+</script>
+</body>
+</html>

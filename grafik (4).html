@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grafik Fungsi — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .slider-row { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .slider-row label { width: 90px; font-family: var(--font-mono); font-weight:700; color: var(--pink-dark); }
+  .slider-row input[type=range] { flex:1; accent-color: var(--pink); }
+  .slider-row .val { width:44px; text-align:right; font-family: var(--font-mono); }
+  .type-toggle button.active { background: var(--pink); color:white; border-color: var(--pink); }
+  canvas { width:100%; max-width:100%; border-radius: 16px; background: white; border: 2px solid var(--pink-soft); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">📈 Langkah 6 dari 9</span>
+    <h1 style="font-size:2rem;">Grafik Fungsi Interaktif</h1>
+    <p>Geser slider dan lihat langsung bagaimana grafik fungsi berubah pada bidang Cartesius.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <div class="type-toggle" style="margin-bottom:14px;">
+      <button class="btn-secondary active" id="btnLinear" onclick="setType('linear')">f(x) = ax + b</button>
+      <button class="btn-secondary" id="btnQuad" onclick="setType('quad')">f(x) = ax² + bx + c</button>
+    </div>
+
+    <div class="slider-row">
+      <label for="sa">a</label>
+      <input type="range" id="sa" min="-5" max="5" step="1" value="1" oninput="update()">
+      <span class="val" id="va">1</span>
+    </div>
+    <div class="slider-row">
+      <label for="sb">b</label>
+      <input type="range" id="sb" min="-10" max="10" step="1" value="0" oninput="update()">
+      <span class="val" id="vb">0</span>
+    </div>
+    <div class="slider-row" id="rowC" style="display:none;">
+      <label for="sc">c</label>
+      <input type="range" id="sc" min="-10" max="10" step="1" value="0" oninput="update()">
+      <span class="val" id="vc">0</span>
+    </div>
+
+    <p class="mono text-center" id="rumus" style="font-size:1.1rem; color:var(--pink-dark);">f(x) = x</p>
+
+    <canvas id="grafikCanvas" width="600" height="420"></canvas>
+
+    <div class="card-mint" style="margin-top:16px; border-radius:14px;">
+      <h3 class="mt-0" style="font-size:0.95rem;">📋 Tabel Nilai</h3>
+      <div id="tabelNilai" style="overflow-x:auto;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="animasi.html" class="prev-button">← Domain Kodomain Range</a>
+  <a href="video.html" class="next-button">Lanjut ke Video →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  let type = "linear";
+  const canvas = document.getElementById("grafikCanvas");
+  const ctx = canvas.getContext("2d");
+  const RANGE = 10; // -10..10 pada sumbu x dan y
+  let visited = false;
+
+  function setType(t) {
+    type = t;
+    document.getElementById("btnLinear").classList.toggle("active", t === "linear");
+    document.getElementById("btnQuad").classList.toggle("active", t === "quad");
+    document.getElementById("rowC").style.display = t === "quad" ? "flex" : "none";
+    update();
+  }
+
+  function f(x) {
+    const a = +document.getElementById("sa").value;
+    const b = +document.getElementById("sb").value;
+    const c = type === "quad" ? +document.getElementById("sc").value : 0;
+    return type === "linear" ? a * x + b : a * x * x + b * x + c;
+  }
+
+  function toPx(x, y) {
+    const w = canvas.width, h = canvas.height;
+    const px = w/2 + (x / RANGE) * (w/2 - 30);
+    const py = h/2 - (y / RANGE) * (h/2 - 30);
+    return [px, py];
+  }
+
+  function draw() {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+
+    // grid
+    ctx.strokeStyle = "#ffe9f4";
+    ctx.lineWidth = 1;
+    for (let i = -RANGE; i <= RANGE; i++) {
+      const [px] = toPx(i,0);
+      const [,py] = toPx(0,i);
+      ctx.beginPath(); ctx.moveTo(px,0); ctx.lineTo(px,h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0,py); ctx.lineTo(w,py); ctx.stroke();
+    }
+
+    // axes
+    ctx.strokeStyle = "#3b0b2e";
+    ctx.lineWidth = 2;
+    const [,zy] = toPx(0,0); const [zx] = toPx(0,0);
+    ctx.beginPath(); ctx.moveTo(0,zy); ctx.lineTo(w,zy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(zx,0); ctx.lineTo(zx,h); ctx.stroke();
+    ctx.fillStyle = "#3b0b2e";
+    ctx.font = "12px 'Space Mono'";
+    ctx.fillText("x", w-16, zy-8);
+    ctx.fillText("y", zx+8, 14);
+
+    // curve
+    ctx.strokeStyle = "#ff3ea5";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    let started = false;
+    for (let x = -RANGE; x <= RANGE; x += 0.1) {
+      const y = f(x);
+      if (y < -RANGE-2 || y > RANGE+2) { started = false; continue; }
+      const [px, py] = toPx(x, y);
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  function updateTable() {
+    const xs = [-3,-2,-1,0,1,2,3];
+    let html = "<table><tr>" + xs.map(x=>`<th>x=${x}</th>`).join("") + "</tr><tr>" + xs.map(x=>`<td>${f(x)}</td>`).join("") + "</tr></table>";
+    document.getElementById("tabelNilai").innerHTML = html;
+  }
+
+  function update() {
+    const a = document.getElementById("sa").value;
+    const b = document.getElementById("sb").value;
+    document.getElementById("va").textContent = a;
+    document.getElementById("vb").textContent = b;
+    let rumus = type === "linear" ? `f(x) = ${a}x ${b>=0?'+':''}${b}` : "";
+    if (type === "quad") {
+      const c = document.getElementById("sc").value;
+      document.getElementById("vc").textContent = c;
+      rumus = `f(x) = ${a}x² ${b>=0?'+':''}${b}x ${c>=0?'+':''}${c}`;
+    }
+    document.getElementById("rumus").textContent = rumus;
+    draw();
+    updateTable();
+    if (!visited) { visited = true; RF.addPoints(5, "Bereksperimen dengan Grafik Fungsi"); }
+  }
+
+  update();
+</script>
+</body>
+</html>

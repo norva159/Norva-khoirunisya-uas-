@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RelFun Interactive — Relasi &amp; Fungsi Kelas 8</title>
+<meta name="description" content="Media pembelajaran interaktif Relasi dan Fungsi untuk siswa SMP kelas 8, Kurikulum Merdeka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</div>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">🎮 Matematika Kelas 8 · Kurikulum Merdeka</span>
+    <h1>RelFun Interactive</h1>
+    <p>
+      Jelajahi dunia <strong>Relasi dan Fungsi</strong> lewat diagram panah, animasi,
+      grafik interaktif, dan game seru. Kumpulkan poin, naik level, dan buka badge
+      sampai kamu jadi <strong>Master Fungsi</strong>! ✨
+    </p>
+    <a href="tujuan.html" class="btn-start">Mulai Belajar →</a>
+  </div>
+
+  <svg class="machine-motif" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi mesin fungsi mengubah domain menjadi kodomain">
+    <defs>
+      <path id="flowpath" d="M 40 90 H 230" />
+      <path id="flowpath2" d="M 330 90 H 520" />
+    </defs>
+    <circle cx="40" cy="55" r="13" fill="#ffd23c"/>
+    <circle cx="40" cy="90" r="13" fill="#ffffff"/>
+    <circle cx="40" cy="125" r="13" fill="#ffd23c"/>
+    <line x1="58" y1="55" x2="222" y2="86" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <line x1="58" y1="90" x2="222" y2="90" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <line x1="58" y1="125" x2="222" y2="94" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <g class="pulse-box">
+      <rect x="230" y="45" width="100" height="90" rx="18" fill="#3b0b2e" stroke="#ffd23c" stroke-width="2"/>
+      <text x="280" y="84" text-anchor="middle" fill="#ffd23c" font-family="Space Mono, monospace" font-size="15">f(x)</text>
+      <text x="280" y="104" text-anchor="middle" fill="#fff" font-family="Space Mono, monospace" font-size="10">mesin fungsi</text>
+    </g>
+    <line x1="330" y1="90" x2="510" y2="90" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+    <circle cx="522" cy="90" r="13" fill="#ffffff"/>
+    <circle class="flow-dot" r="6" fill="#ffd23c">
+      <animateMotion dur="3.2s" repeatCount="indefinite" begin="0s"><mpath href="#flowpath"/></animateMotion>
+    </circle>
+    <circle class="flow-dot" r="6" fill="#ffffff">
+      <animateMotion dur="3.2s" repeatCount="indefinite" begin="0.6s"><mpath href="#flowpath2"/></animateMotion>
+    </circle>
+  </svg>
+</header>
+
+<section class="profile-section">
+  <div class="profile-card">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div class="profile-avatar">🙋‍♀️</div>
+      <div class="profile-info">
+        <h2 id="namaSiswa">Halo, Sobat Fungsi!</h2>
+        <p class="muted">Yuk lengkapi progresmu hari ini di RelFun Interactive</p>
+      </div>
+    </div>
+    <div class="profile-badges" id="badgeArea"></div>
+  </div>
+</section>
+
+<section class="progress-section">
+  <div class="card">
+    <h2 class="mt-0" style="font-size:1.05rem;">📊 Progress Belajar Kamu</h2>
+    <div class="progress-bar"><div id="progressFill"></div></div>
+    <p id="persenProgress" class="mono muted small">0%</p>
+    <p class="small muted mt-0">Progres dihitung dari 9 halaman inti: Tujuan → Refleksi Diri.</p>
+  </div>
+</section>
+
+<section class="menu-section">
+  <div class="section-head">
+    <span class="eyebrow-tag">MENU PEMBELAJARAN</span>
+    <h2>Pilih Petualanganmu</h2>
+    <p>Klik salah satu kartu di bawah untuk mulai belajar Relasi dan Fungsi.</p>
+  </div>
+
+  <div class="menu-grid">
+    <a href="tujuan.html" class="menu-card"><span class="menu-icon">🎯</span><h3>Tujuan Pembelajaran</h3><p>Kompetensi yang harus dicapai siswa</p></a>
+    <a href="petakonsep.html" class="menu-card"><span class="menu-icon">🧠</span><h3>Peta Konsep</h3><p>Hubungan konsep relasi dan fungsi</p></a>
+    <a href="materi.html" class="menu-card"><span class="menu-icon">📚</span><h3>Materi Pembelajaran</h3><p>Relasi dan Fungsi secara lengkap</p></a>
+    <a href="diagram.html" class="menu-card"><span class="menu-icon">➡️</span><h3>Diagram Panah</h3><p>Simulasi interaktif relasi</p></a>
+    <a href="animasi.html" class="menu-card"><span class="menu-icon">🎬</span><h3>Domain Kodomain Range</h3><p>Animasi visual konsep fungsi</p></a>
+    <a href="grafik.html" class="menu-card"><span class="menu-icon">📈</span><h3>Grafik Fungsi</h3><p>Visualisasi grafik interaktif</p></a>
+    <a href="video.html" class="menu-card"><span class="menu-icon">🎥</span><h3>Video Pembelajaran</h3><p>Belajar melalui video interaktif</p></a>
+    <a href="latihan.html" class="menu-card"><span class="menu-icon">📝</span><h3>Latihan Soal</h3><p>10 soal dengan penilaian otomatis</p></a>
+    <a href="refleksi.html" class="menu-card"><span class="menu-icon">💭</span><h3>Refleksi Diri</h3><p>Menilai pemahaman diri sendiri</p></a>
+    <a href="leaderboard.html" class="menu-card"><span class="menu-icon">🏆</span><h3>Leaderboard</h3><p>Peringkat kelas</p></a>
+    <a href="progress.html" class="menu-card"><span class="menu-icon">📊</span><h3>Progress Belajar</h3><p>Riwayat perkembangan siswa</p></a>
+    <a href="profil.html" class="menu-card"><span class="menu-icon">👤</span><h3>Profil</h3><p>Data dan pencapaian siswa</p></a>
+  </div>
+</section>
+
+<section class="fitur-section">
+  <div class="section-head">
+    <span class="eyebrow-tag">KENAPA RELFUN?</span>
+    <h2>Fitur Unggulan</h2>
+  </div>
+  <div class="fitur-grid">
+    <div class="fitur-box">🎯 Tujuan Pembelajaran Terarah</div>
+    <div class="fitur-box">🧠 Peta Konsep Interaktif</div>
+    <div class="fitur-box">🎮 Gamifikasi Level &amp; Badge</div>
+    <div class="fitur-box">📈 Grafik Fungsi Dinamis</div>
+    <div class="fitur-box">🏆 Leaderboard Kelas</div>
+    <div class="fitur-box">📊 Progress Tersimpan Otomatis</div>
+  </div>
+</section>
+
+<section class="navigation-section text-center">
+  <a href="tujuan.html" class="next-button">Lanjut ke Tujuan Pembelajaran →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>Media Pembelajaran Interaktif Relasi dan Fungsi — Kelas 8 SMP</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015<br>
+    Mahasiswa Pendidikan Matematika Semester 6, Universitas Muhammadiyah Kotabumi (UMKO)
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const s = RF.getState();
+  const b = RF.currentBadge(s.points);
+  document.getElementById("badgeArea").innerHTML = `
+    <span class="badge-pill pink">🎮 Level ${RF.level(s.points)}</span>
+    <span class="badge-pill gold">${b.emoji} ${b.name}</span>
+    <span class="badge-pill">⭐ ${s.points} poin</span>
+  `;
+</script>
+</body>
+</html>

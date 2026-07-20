@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Belajar — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .checklist-item { display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom: 1px dashed var(--pink-soft); }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item .dot { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.75rem; color:white; }
+  .dot.done { background: var(--mint); }
+  .dot.todo { background: var(--pink-soft); color: var(--plum-soft); }
+  .history-item { display:flex; justify-content:space-between; padding:8px 4px; border-bottom:1px dashed var(--pink-soft); font-size:0.88rem; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">📊 Menu Tambahan</span>
+    <h1 style="font-size:2rem;">Progress Belajar</h1>
+    <p>Pantau halaman mana saja yang sudah kamu pelajari dan riwayat poin yang kamu kumpulkan.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card">
+    <h3 class="mt-0" style="font-size:1rem;">📈 Progres Keseluruhan</h3>
+    <div class="progress-bar"><div id="progressFill"></div></div>
+    <p id="persenProgress" class="mono muted small">0%</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 class="mt-0" style="font-size:1rem;">✅ Checklist Materi</h3>
+      <div id="checklist"></div>
+    </div>
+    <div class="card">
+      <h3 class="mt-0" style="font-size:1rem;">🕓 Riwayat Aktivitas</h3>
+      <div id="history"></div>
+    </div>
+  </div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="leaderboard.html" class="prev-button">← Leaderboard</a>
+  <a href="profil.html" class="next-button">Lihat Profil Saya →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const s = RF.getState();
+
+  document.getElementById("checklist").innerHTML = RF.LEARNING_PAGES.map(p => {
+    const done = s.visited.includes(p);
+    return `<div class="checklist-item">
+      <span class="dot ${done ? 'done' : 'todo'}">${done ? '✓' : ''}</span>
+      <span>${RF.pageTitle(p)}</span>
+    </div>`;
+  }).join("");
+
+  const hist = s.history.slice(0, 15);
+  document.getElementById("history").innerHTML = hist.length
+    ? hist.map(h => `<div class="history-item"><span>${h.aktivitas}</span><span class="mono" style="color:var(--pink-dark);">+${h.poin}</span></div>`).join("")
+    : `<p class="small muted">Belum ada aktivitas tercatat. Yuk mulai belajar!</p>`;
+</script>
+</body>
+</html>

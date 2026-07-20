@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refleksi Diri — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .star-rate { display:flex; gap:6px; font-size:1.6rem; cursor:pointer; margin-bottom:16px; }
+  .star-rate span { opacity: 0.3; transition: opacity 0.15s ease, transform 0.15s ease; }
+  .star-rate span.active { opacity: 1; transform: scale(1.1); }
+  textarea, select {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--pink-soft);
+    font-family: var(--font-body); font-size: 0.92rem; margin-bottom: 16px; resize: vertical;
+  }
+  label.field-label { font-weight: 700; color: var(--pink-dark); display:block; margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:36px;">
+  <div class="hero-content">
+    <span class="eyebrow">💭 Langkah 9 dari 9</span>
+    <h1 style="font-size:2rem;">Refleksi Diri</h1>
+    <p>Yuk jujur menilai pemahamanmu sendiri — ini bukan tes, tapi bantu gurumu tahu bagian mana yang perlu diulang.</p>
+  </div>
+</header>
+
+<section>
+  <div class="card" id="refleksiForm">
+    <label class="field-label">1. Seberapa paham kamu tentang perbedaan Relasi dan Fungsi?</label>
+    <div class="star-rate" data-key="paham1">★★★★★</div>
+
+    <label class="field-label">2. Seberapa paham kamu tentang Domain, Kodomain, dan Range?</label>
+    <div class="star-rate" data-key="paham2">★★★★★</div>
+
+    <label class="field-label">3. Seberapa nyaman kamu menggunakan notasi fungsi f(x)?</label>
+    <div class="star-rate" data-key="paham3">★★★★★</div>
+
+    <label class="field-label" for="bagianSulit">4. Bagian mana yang masih terasa sulit?</label>
+    <select id="bagianSulit">
+      <option value="">-- Pilih salah satu --</option>
+      <option>Membedakan relasi dan fungsi</option>
+      <option>Menentukan domain, kodomain, range</option>
+      <option>Menghitung nilai fungsi f(x)</option>
+      <option>Menggambar grafik fungsi</option>
+      <option>Tidak ada, semua sudah jelas!</option>
+    </select>
+
+    <label class="field-label" for="catatan">5. Tulis catatan atau pertanyaanmu untuk guru (opsional)</label>
+    <textarea id="catatan" rows="3" placeholder="Contoh: Saya masih bingung membedakan kodomain dan range..."></textarea>
+
+    <div class="text-center">
+      <button class="btn-start" onclick="kirimRefleksi()">Kirim Refleksi 💗</button>
+    </div>
+  </div>
+
+  <div id="hasilRefleksi"></div>
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="latihan.html" class="prev-button">← Latihan Soal</a>
+  <a href="leaderboard.html" class="next-button">Lihat Leaderboard →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+<script>
+  const ratings = { paham1: 0, paham2: 0, paham3: 0 };
+
+  document.querySelectorAll(".star-rate").forEach(row => {
+    const key = row.dataset.key;
+    row.innerHTML = [1,2,3,4,5].map(i => `<span data-i="${i}">★</span>`).join("");
+    row.querySelectorAll("span").forEach(star => {
+      star.addEventListener("click", () => {
+        ratings[key] = +star.dataset.i;
+        row.querySelectorAll("span").forEach(s => s.classList.toggle("active", +s.dataset.i <= ratings[key]));
+      });
+    });
+  });
+
+  function kirimRefleksi() {
+    if (!ratings.paham1 || !ratings.paham2 || !ratings.paham3) {
+      RF.toast("Isi dulu ketiga bintang penilaiannya ya!");
+      return;
+    }
+    const data = {
+      ...ratings,
+      bagianSulit: document.getElementById("bagianSulit").value,
+      catatan: document.getElementById("catatan").value,
+      tanggal: new Date().toLocaleDateString("id-ID")
+    };
+    RF.saveRefleksi(data);
+    document.getElementById("refleksiForm").style.display = "none";
+    document.getElementById("hasilRefleksi").innerHTML = `
+      <div class="card card-mint text-center">
+        <h2 style="font-size:1.3rem;">Terima kasih sudah jujur merefleksikan diri! 🌸</h2>
+        <p>Kamu sudah menyelesaikan seluruh 9 langkah belajar RelFun Interactive. Cek pencapaianmu di Profil, atau lihat posisimu di Leaderboard!</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <a href="leaderboard.html" class="btn-start">🏆 Leaderboard</a>
+          <a href="profil.html" class="btn-secondary">👤 Profil Saya</a>
+        </div>
+      </div>`;
+  }
+</script>
+</body>
+</html>

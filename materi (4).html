@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Pembelajaran — RelFun Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand"><span class="brand-emoji">💗</span> RelFun Interactive</a>
+  <div class="topbar-stats"></div>
+</div>
+
+<header class="hero" style="padding-bottom:40px;">
+  <div class="hero-content">
+    <span class="eyebrow">📚 Langkah 3 dari 9</span>
+    <h1 style="font-size:2rem;">Materi: Relasi &amp; Fungsi</h1>
+    <p>Baca pelan-pelan ya, Sobat Fungsi. Semua konsep di sini dipakai di halaman-halaman berikutnya!</p>
+  </div>
+</header>
+
+<section>
+
+  <div class="card">
+    <span class="eyebrow-tag">1. APA ITU RELASI?</span>
+    <h2 style="font-size:1.3rem;">Relasi</h2>
+    <p><strong>Relasi</strong> dari himpunan A ke himpunan B adalah aturan yang menghubungkan
+      anggota himpunan A dengan anggota himpunan B. Hubungan ini bisa apa saja — tidak ada aturan khusus.</p>
+    <p class="small muted">Contoh: A = {Ani, Budi, Citra}, B = {Bakso, Sate, Mie Ayam}.
+      Relasi "menyukai makanan" bisa saja satu anak menyukai lebih dari satu makanan, atau satu makanan disukai banyak anak.</p>
+  </div>
+
+  <div class="card card-pink">
+    <span class="eyebrow-tag">2. EMPAT CARA MENYATAKAN RELASI</span>
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:1rem;">➡️ Diagram Panah</h3>
+        <p class="small">Dua himpunan digambar sebagai kumpulan titik, lalu dihubungkan dengan anak panah sesuai aturan relasinya. Coba sendiri di halaman <a href="diagram.html" style="color:var(--pink-dark); font-weight:700;">Diagram Panah</a>.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;">🔢 Himpunan Pasangan Berurutan</h3>
+        <p class="small">Ditulis sebagai (x, y), misalnya {(Ani, Bakso), (Budi, Sate)}. Urutannya penting: x dari domain, y dari kodomain.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;">📋 Tabel</h3>
+        <p class="small">Anggota domain dan pasangannya disusun dalam dua kolom yang berdampingan.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;">📈 Grafik Cartesius</h3>
+        <p class="small">Setiap pasangan berurutan digambar sebagai titik pada bidang koordinat x-y.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow-tag">3. APA ITU FUNGSI?</span>
+    <h2 style="font-size:1.3rem;">Fungsi (Pemetaan)</h2>
+    <p><strong>Fungsi</strong> adalah relasi khusus dari himpunan A ke himpunan B, dengan syarat:
+      <strong>setiap anggota A dipasangkan dengan tepat satu anggota B</strong> — tidak boleh dua atau lebih, dan tidak boleh tidak sama sekali.</p>
+    <table>
+      <tr><th></th><th>Boleh terjadi?</th></tr>
+      <tr><td>Satu anggota A → tepat satu anggota B</td><td>✅ Ini yang disebut fungsi</td></tr>
+      <tr><td>Satu anggota A → lebih dari satu anggota B</td><td>❌ Bukan fungsi (hanya relasi biasa)</td></tr>
+      <tr><td>Ada anggota A yang tidak dipasangkan</td><td>❌ Bukan fungsi</td></tr>
+      <tr><td>Dua anggota A berbeda → anggota B yang sama</td><td>✅ Tetap fungsi, itu sah-sah saja</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-mint">
+    <span class="eyebrow-tag">4. DOMAIN, KODOMAIN, RANGE</span>
+    <div class="grid-3">
+      <div>
+        <h3 style="font-size:1rem;">Domain</h3>
+        <p class="small">Himpunan <strong>daerah asal</strong> — semua anggota A yang menjadi titik awal panah.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;">Kodomain</h3>
+        <p class="small">Himpunan <strong>daerah kawan</strong> — seluruh anggota B, baik yang kena panah maupun tidak.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;">Range</h3>
+        <p class="small">Himpunan <strong>daerah hasil</strong> — anggota B yang benar-benar kena panah (bagian dari kodomain).</p>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:10px;">Coba lihat animasinya biar makin jelas di halaman <a href="animasi.html" style="color:#0f8f6c; font-weight:700;">Domain Kodomain Range</a>.</p>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow-tag">5. NOTASI FUNGSI</span>
+    <h2 style="font-size:1.3rem;">Menulis &amp; Menghitung Fungsi</h2>
+    <p>Fungsi biasa ditulis <span class="mono">f: x → f(x)</span> atau <span class="mono">f(x) = ...</span>.
+      Artinya "f memetakan x menjadi f(x)".</p>
+    <div class="card-pink" style="border-radius:14px; padding:16px;">
+      <p class="mono" style="margin:0;">Contoh: f(x) = 2x + 3</p>
+      <p class="small" style="margin:8px 0 0;">Untuk mencari f(4), ganti setiap x dengan 4:</p>
+      <p class="mono" style="margin:4px 0 0;">f(4) = 2(4) + 3 = 8 + 3 = <strong>11</strong></p>
+    </div>
+  </div>
+
+  <div class="card card-pink">
+    <span class="eyebrow-tag">6. CONTOH SOAL CERITA</span>
+    <p><strong>Soal:</strong> Ongkos ojek online dihitung dengan aturan f(x) = 2.000x + 5.000, dengan x = jarak tempuh (km).
+      Berapa ongkos untuk jarak 6 km?</p>
+    <p><strong>Penyelesaian:</strong></p>
+    <p class="mono small">f(6) = 2.000(6) + 5.000 = 12.000 + 5.000 = <strong>Rp17.000</strong></p>
+    <p class="small muted">Ini contoh fungsi dipakai untuk menyelesaikan masalah sehari-hari — sama seperti yang akan kamu latih di halaman Latihan Soal.</p>
+  </div>
+
+</section>
+
+<section class="navigation-section" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <a href="petakonsep.html" class="prev-button">← Peta Konsep</a>
+  <a href="diagram.html" class="next-button">Lanjut ke Diagram Panah →</a>
+</section>
+
+<footer>
+  <p class="footer-brand">💗 RelFun Interactive</p>
+  <p>© 2026 RelFun Interactive</p>
+  <div class="footer-credit">
+    Dibuat oleh <strong>Norva Khoirunisya</strong> · NPM 2384202015 · Pendidikan Matematika Semester 6, UMKO
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="nav-emoji">🏠</span>Beranda</a>
+  <a href="materi.html"><span class="nav-emoji">📚</span>Materi</a>
+  <a href="diagram.html"><span class="nav-emoji">➡️</span>Diagram</a>
+  <a href="grafik.html"><span class="nav-emoji">📈</span>Grafik</a>
+  <a href="latihan.html"><span class="nav-emoji">📝</span>Latihan</a>
+  <a href="profil.html"><span class="nav-emoji">👤</span>Profil</a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
